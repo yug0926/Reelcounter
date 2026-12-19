@@ -74,10 +74,10 @@ class MainActivity : Activity() {
         col.addView(label(18f, bold = true, t = "Counter position"))
         posLabel = label(14f); col.addView(posLabel)
         col.addView(row(
-            btn("◀") { nudge("x", -6) }, btn("▶") { nudge("x", 6) },
-            btn("▲") { nudge("y", -2) }, btn("▼") { nudge("y", 2) },
+            btn("◀") { nudge("cx", -2) }, btn("▶") { nudge("cx", 2) },
+            btn("▲") { nudge("cy", -1) }, btn("▼") { nudge("cy", 1) },
         ))
-        col.addView(btn("Put it back by the camera") { p.edit().remove("x").remove("y").apply() })
+        col.addView(btn("Put it back by the camera") { p.edit().remove("cx").remove("cy").apply() })
 
         col.addView(label(18f, bold = true, t = "Daily limit"))
         limitBtn = btn("") {
@@ -91,6 +91,12 @@ class MainActivity : Activity() {
             isChecked = Store.wholeApp(p)
             setPadding(0, dp(10), 0, dp(10))
             setOnCheckedChangeListener { _, v -> p.edit().putBoolean("whole", v).apply() }
+        })
+        col.addView(Switch(this).apply {
+            text = "Haptics"
+            isChecked = Store.haptics(p)
+            setPadding(0, dp(10), 0, dp(10))
+            setOnCheckedChangeListener { _, v -> p.edit().putBoolean("haptics", v).apply() }
         })
         col.addView(Switch(this).apply {
             text = "Show the counter in every app"
@@ -111,8 +117,8 @@ class MainActivity : Activity() {
     override fun onPause() { h.removeCallbacks(loop); super.onPause() }
 
     private fun nudge(key: String, by: Int) {
-        val cur = if (key == "x") Store.x(p) else Store.y(p)
-        val next = if (key == "x") (cur + by).coerceIn(-200, 200) else (cur + by).coerceIn(0, 80)
+        val cur = if (key == "cx") Store.x(p) else Store.y(p)
+        val next = if (key == "cx") (cur + by).coerceIn(-200, 200) else (cur + by).coerceIn(0, 80)
         p.edit().putInt(key, next).apply()
     }
 

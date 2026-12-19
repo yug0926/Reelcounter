@@ -37,8 +37,9 @@ object Store {
     }
 
     // settings
-    fun x(p: SharedPreferences) = p.getInt("x", 52)          // dp right of screen centre (camera)
-    fun y(p: SharedPreferences) = p.getInt("y", 8)           // dp from top edge
+    fun x(p: SharedPreferences) = p.getInt("cx", 0)          // dp the camera spot sits off screen centre
+    fun y(p: SharedPreferences) = p.getInt("cy", 6)          // dp from top edge
+    fun haptics(p: SharedPreferences) = p.getBoolean("haptics", true)
     fun limit(p: SharedPreferences) = p.getInt("reel_limit", 50)
     fun wholeApp(p: SharedPreferences) = p.getBoolean("whole", false)
     fun alwaysShow(p: SharedPreferences) = p.getBoolean("always", false)
