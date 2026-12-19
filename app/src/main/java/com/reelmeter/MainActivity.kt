@@ -32,7 +32,7 @@ class MainActivity : Activity() {
     private val loop = object : Runnable {
         override fun run() { refresh(); h.postDelayed(this, 1000) }
     }
-    private val limits = listOf(0, 15, 30, 45, 60, 90, 120)
+    private val limits = listOf(0, 20, 30, 50, 75, 100, 150, 200)
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
@@ -63,7 +63,7 @@ class MainActivity : Activity() {
             setPadding(dp(20), dp(32), dp(20), dp(32))
         }
 
-        col.addView(label(15f, t = "Reels watched today"))
+        col.addView(label(15f, t = "Reels and Shorts watched today"))
         today = label(48f, bold = true); col.addView(today)
         split = label(16f); col.addView(split)
 
@@ -81,13 +81,13 @@ class MainActivity : Activity() {
 
         col.addView(label(18f, bold = true, t = "Daily limit"))
         limitBtn = btn("") {
-            val i = limits.indexOf(Store.limitMin(p))
-            p.edit().putInt("limit", limits[(i + 1) % limits.size]).apply()
+            val i = limits.indexOf(Store.limit(p))
+            p.edit().putInt("reel_limit", limits[(i + 1) % limits.size]).apply()
         }
         col.addView(limitBtn)
 
         col.addView(Switch(this).apply {
-            text = "Count all time in Instagram and YouTube (use this if Reels stop being detected)"
+            text = "Count every full-screen swipe in Instagram and YouTube (use this if Reels stop being counted)"
             isChecked = Store.wholeApp(p)
             setPadding(0, dp(10), 0, dp(10))
             setOnCheckedChangeListener { _, v -> p.edit().putBoolean("whole", v).apply() }
@@ -123,8 +123,8 @@ class MainActivity : Activity() {
 
     private fun refresh() {
         val ig = Store.get(p, Store.IG); val yt = Store.get(p, Store.YT)
-        today.text = Store.clock(ig + yt)
-        split.text = "Instagram ${Store.short(ig)}  ·  YouTube Shorts ${Store.short(yt)}"
+        today.text = (ig + yt).toString()
+        split.text = "Instagram $ig  ·  YouTube Shorts $yt"
 
         val on = serviceOn()
         status.text = if (on) "Tracker is on. The counter shows beside the camera in Instagram and YouTube."
@@ -132,15 +132,15 @@ class MainActivity : Activity() {
         turnOn.visibility = if (on) View.GONE else View.VISIBLE
 
         posLabel.text = "You can see it at the top now. ${Store.x(p)} dp from centre, ${Store.y(p)} dp from top."
-        val lim = Store.limitMin(p)
-        limitBtn.text = if (lim == 0) "Off (tap to change)" else "$lim min, the counter turns red after that (tap to change)"
+        val lim = Store.limit(p)
+        limitBtn.text = if (lim == 0) "Off (tap to change)" else "$lim reels, the counter turns red after that (tap to change)"
 
         val fmt = SimpleDateFormat("EEE d MMM", Locale.getDefault())
         week.text = (0 until 7).joinToString("\n") { d ->
             val cal = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -d) }
             val a = Store.get(p, Store.IG, d); val b = Store.get(p, Store.YT, d)
             val name = if (d == 0) "Today" else fmt.format(cal.time)
-            "$name   ${Store.short(a + b)}   (IG ${Store.short(a)} · YT ${Store.short(b)})"
+            "$name   ${a + b} reels   (IG $a · YT $b)"
         }
     }
 }

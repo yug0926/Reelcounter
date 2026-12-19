@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="service_description">ReelMeter checks whether Instagram Reels or YouTube Shorts are on screen and counts the time. It shows the count beside the camera. Nothing leaves your phone: it has no internet permission.</string>
+    <string name="service_description">ReelMeter counts each Instagram Reel and YouTube Short you swipe to, and shows the count beside the camera. Nothing leaves your phone: it has no internet permission.</string>
 </resources>
